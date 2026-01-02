@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "name": "Test User",
+        "email": "test@example.com",
+        "password": "test123",
+        "enrolledCourses": []
+    },
+    {
+        "id": 2,
+        "name": "John Doe",
+        "email": "john@example.com",
+        "password": "john123",
+        "enrolledCourses": []
+    }
+]

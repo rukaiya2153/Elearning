@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Certificate</title>
+</head>
+<body>
+<h2>Issue Certificate</h2>
+<form id="certForm">
+  <select name="user_id" id="userSelect" required></select><br><br>
+  <select name="course_id" id="courseSelect" required></select><br><br>
+  <button type="submit">Issue Certificate</button>
+</form>
+
+<script>
+// Fetch users
+fetch("fetch_users.php").then(res => res.json()).then(data => {
+    let select = document.getElementById("userSelect");
+    data.forEach(u => {
+        let option = document.createElement("option");
+        option.value = u.id;
+        option.textContent = u.name;
+        select.appendChild(option);
+    });
+});
+
+// Fetch courses
+fetch("fetch_courses.php").then(res => res.json()).then(data => {
+    let select = document.getElementById("courseSelect");
+    data.forEach(c => {
+        let option = document.createElement("option");
+        option.value = c.id;
+        option.textContent = c.title;
+        select.appendChild(option);
+    });
+});
+
+// Submit certificate
+document.getElementById("certForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    fetch("issue_certificate.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(this))
+    })
+    .then(res => res.text())
+    .then(data => alert(data));
+});
+</script>
+</body>
+</html>
+
+

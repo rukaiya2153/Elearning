@@ -1,0 +1,61 @@
+/* Achievement Styles */
+.achievement-notification {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 9999;
+  animation: slideInRight 0.5s ease;
+}
+
+.achievement-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  min-width: 300px;
+  border-left: 4px solid var(--achievement-color);
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  margin-right: 15px;
+}
+
+.achievement-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f8f9fa;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+
+.achievement-badge i {
+  margin-right: 5px;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Progress Chart Styles */
+.progress-chart-container {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-card h1 {
+  font-weight: 700;
+}

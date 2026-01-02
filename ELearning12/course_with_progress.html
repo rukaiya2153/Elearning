@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<head>
+  <title>Course with Progress</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .progress {
+      height: 22px;
+      border-radius: 20px;
+    }
+
+    .progress-bar {
+      font-weight: 600;
+      transition: width 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container mt-5">
+
+    <h3>My Course</h3>
+
+    <!-- ✅ PROGRESS BAR (ALWAYS VISIBLE) -->
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5>Course Progress</h5>
+
+        <div class="progress mt-2">
+          <div
+            id="progressBar"
+            class="progress-bar bg-success"
+            role="progressbar"
+            style="width:0%">
+            0%
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ✅ VIDEO (ALWAYS VISIBLE) -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5>Course Video</h5>
+
+        <video id="courseVideo" width="100%" controls>
+          <source src="videos/course.mp4" type="video/mp4">
+        </video>
+
+        <!-- Button to unlock quiz -->
+        <button class="btn btn-primary mt-2" onclick="startQuiz()">Take Quiz</button>
+
+      </div>
+    </div>
+
+    <!-- ✅ QUIZ (UNLOCKS AFTER VIDEO) -->
+    <div id="quizSection" class="card mt-4 d-none">
+      <div class="card-body">
+        <h5>Quiz</h5>
+        <p>Quiz will appear here.</p>
+
+        <!-- Submit button -->
+        <button class="btn btn-success" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const courseId = 1; // Replace dynamically if needed
+    const bar = document.getElementById("progressBar"); // ✅ Corrected ID
+
+    // Helper function to update DB (optional)
+    function saveProgress(scoreValue) {
+      fetch("save_progress.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          course_id: courseId,
+          score: scoreValue
+        })
+      }).then(() => {
+        bar.style.width = scoreValue + "%";
+        bar.innerText = scoreValue + "%";
+      }).catch(() => {
+        // If DB save fails, still update UI
+        bar.style.width = scoreValue + "%";
+        bar.innerText = scoreValue + "%";
+      });
+    }
+
+    // ✅ Trigger 50% when user clicks "Take Quiz"
+    function startQuiz() {
+      saveProgress(50);
+      document.getElementById("quizSection").classList.remove("d-none");
+    }
+
+    // ✅ Trigger 100% when user submits quiz
+    function submitQuiz() {
+      saveProgress(100);
+      alert("Course Completed!");
+    }
+  </script>
+
+</body>
+
+</html>
